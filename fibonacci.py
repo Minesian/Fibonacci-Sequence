@@ -1,3 +1,10 @@
+# Made by Minesian. Github: github.com/Minesian
+
+# digit limit
+import sys
+sys.set_int_max_str_digits(0)
+# WARNING: these numbers get very big very quick, entering large numbers ( > 500) might lag or crash your pc. you can edit 0 to any integer larger than 640 to put a limit.
+
 # fibonacci function
 def fibonacci():
 
@@ -6,7 +13,7 @@ def fibonacci():
     n2 = 1
     sequence = [n1]
 
-# legal terms
+# error handling
     try:
         terms = int(input("Enter a positive integer: "))
     except ValueError:
@@ -23,24 +30,28 @@ def fibonacci():
             n = n1 + n2
             n1 = n2
             n2 = n
-
             i += 1
-
             sequence.append(n1)
 
     print("Sequence: ", sequence)
     print("Terms: ", terms)
 
-# redo
-while True:
+#redo
+running = True
+
+while running:
 
     fibonacci()
 
-    recon = input("Check another number? (y/n): " ).lower()
+    while True:
+        again = input("Replay? (y/n): ")
+        if again == "y":
+            break
 
-    if recon == "n":
-        print("Done.")
-        break
+        if again == "n":
+            running = False
+            print("Done.")
+            break
 
-    elif recon != "y":
-        print("Invalid input. Please enter 'y' or 'n'.")
+        else:  
+            print("Invalid input. Please enter 'y' or 'n'.")
